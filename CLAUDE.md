@@ -4,37 +4,40 @@
 
 ```
 mimicasa-website/
-├── zh/
-│   ├── index.html
-│   ├── about.html
-│   ├── philosophy.html
-│   └── campus.html
-├── en/
-│   ├── index.html
-│   ├── about.html
-│   ├── philosophy.html
-│   └── campus.html
+├── index.html          ← 首頁（已從 /zh/ 遷移至根目錄，無英文版）
+├── about.html           關於我們
+├── philosophy.html       辦學理念
+├── campus.html          校園環境
+├── faq.html             常見問答（獨立頁，首頁同步顯示精簡版）
+├── 404.html
+├── zh/                 ← 舊網址 stub 轉址頁（index/about/philosophy/campus.html），保留供舊連結／SEO 銜接，不再維護內容
 ├── assets/
-│   ├── images/        ← 網站圖片（JPG/PNG/SVG）
+│   ├── images/          網站圖片（JPG/PNG/SVG）
+│   ├── fonts/           自架字體（GenYoMin2TW、DFPLiShu 隸書體）
 │   ├── css/
-│   │   └── style.css  ← 所有頁面共用
+│   │   └── style.css    所有頁面共用
 │   └── js/
-│       └── main.js    ← 所有頁面共用
-├── content/           ← 網站內容文件（參考用，不被網站引用）
-│   ├── zh/
-│   │   └── copy.docx
-│   └── en/
-│       └── copy.docx
+│       ├── main.js      所有頁面共用
+│       └── lqip.js      圖片低解析度佔位載入
+├── contents/            ← 參考素材（師資陣容、標準字、維護文件等），不被網站引用
 ├── docs/
-│   ├── tokens.json
-│   └── design-notes.md
-├── favicon.ico
-├── favicon.svg
-├── og-image.jpg
-├── robots.txt
+│   ├── tokens.json      Figma Variables 同步輸出
+│   └── SKILL-CC.md      Claude Code 開發交接文件
+├── tools/
+│   ├── gen-logo-font.sh
+│   └── gen-lqip.sh
+├── CNAME
 ├── sitemap.xml
-├── README.md
 └── CLAUDE.md
+```
+
+> 注意：favicon.ico / favicon.svg / og-image.jpg / robots.txt / README.md 目前實際未建立，上線前待補。
+
+**網址規則**
+```
+全站無副檔名（extensionless）：/about、/philosophy、/campus、/faq
+GitHub Pages 會自動對應到同名 .html 檔案
+canonical 與 sitemap.xml 一律使用無副檔名網址
 ```
 
 **圖片規範**
@@ -49,7 +52,7 @@ og-image     JPG，品質 90，1200x630px
 **圖片來源**
 ```
 所有圖片已放在 assets/images/，直接引用本地路徑。
-路徑寫法：../assets/images/檔名.jpg（HTML 在 zh/ 或 en/ 子目錄）
+路徑寫法：assets/images/檔名.jpg（根目錄頁面直接引用，無需 ../）
 不使用 Figma MCP URL。
 檔案命名全部小寫，HTML 引用大小寫必須完全一致。
 ```
@@ -94,34 +97,31 @@ Tone         calm, confident, editorial — like a premium lifestyle brand, not 
 ## 專案概覽
 
 - **專案名稱**：mimicasa-website
-- **品牌名稱**：咪咪 & 家田蒙特梭利幼兒園 / MImi & Casa Montessori Preschool
+- **品牌名稱**：咪咪 & 家田蒙特梭利幼兒園
 - **技術棧**：Vanilla HTML / CSS / JavaScript，無任何框架
-- **部署**：GitHub Pages 或 Cloudflare Pages
+- **部署**：GitHub Pages（自訂網域 mimicasa.org，已綁定 HTTPS）
+- **語言版本**：僅中文版，已確認不需要英文版
 - **外部依賴**：
-  - Google Fonts（Noto Serif TC、Noto Sans TC、DM Sans）
-  - Google Apps Script（表單資料寫入 Google Sheet + 寄送通知信）
+  - Google Fonts（Noto Serif TC、Noto Sans TC）+ 自架字體（GenYoMin2TW、DFPLiShu 隸書體）
+  - Google Apps Script（表單資料寫入 Google Sheet + 寄送通知信，咪咪/家田各一組獨立部署）
   - Google Maps Embed API（校區地圖 iframe）
-  - Figma MCP assets（開發階段圖片來源）
+  - GA4（Measurement ID: G-77L0DV3L8Y）
 
 ---
 
 ## 網站架構
 
-兩層 IA，不到第三層。
+單層 IA（無子目錄），全站 extensionless 網址。
 
 ```
-/zh/index.html        中文版首頁（Landing Page）
-/zh/about.html        關於我們
-/zh/philosophy.html     辦學理念
-/zh/campus.html       校園環境
-
-/en/index.html        英文版首頁
-/en/about.html        About Us
-/en/philosophy.html     Our Commitment
-/en/campus.html       Campus
+/              首頁（Landing Page）
+/about         關於我們
+/philosophy    辦學理念
+/campus        校園環境
+/faq           常見問答
 ```
 
-語言切換：中文版顯示 `EN`，英文版顯示 `繁中`，點擊跳轉對應語言同一頁面。
+無語言切換（僅中文版）。`/zh/*.html` 為舊網址保留的轉址 stub，不出現在導覽中。
 
 ---
 
@@ -384,14 +384,14 @@ padding-x    size/spacing/layout/2xl  120px
 
 **連結**
 ```
-關於我們  →  /zh/about.html
-辦學理念  →  /zh/philosophy.html
-校園環境  →  /zh/campus.html
+關於我們  →  /about
+辦學理念  →  /philosophy
+校園環境  →  /campus
+常見問答  →  /faq
 預約參觀  →  開啟 Modal（綠色按鈕）
-EN        →  /en/index.html
 ```
 
-**Wordmark + Brandmark**：點擊前往首頁（`/zh/index.html`）
+**Wordmark + Brandmark**：點擊前往首頁（`/`）
 
 **捲動行為（Smart Navbar）**
 ```
@@ -453,7 +453,7 @@ CTA 按鈕置底置中：「立即預約參觀」→ 點擊開啟報名參觀 Mo
 
 ### Features 卡片互動規格
 
-每張卡片點擊後跳到 `/zh/philosophy.html` 對應的 section（anchor link）。
+每張卡片點擊後跳到 `/philosophy` 對應的 section（anchor link）。
 
 **視覺**
 ```
@@ -475,6 +475,66 @@ CTA 按鈕置底置中：「立即預約參觀」→ 點擊開啟報名參觀 Mo
   box-shadow: none;
 }
 ```
+
+---
+
+### 常見問答（FAQ）
+
+**實際架構**：獨立頁 `/faq`（全部 6 題），首頁 `/#faq` 同步顯示精簡版（前 3 題），兩處都用 Accordion 呈現。
+
+```
+/faq（完整頁）
+  6 題全部列出，Accordion 預設收合，id 為 q1–q6，供外部 anchor 連結（如 /faq#q3）
+
+首頁 FAQ section（#faq）
+  僅顯示前 3 題精簡版（home-faq-panel-1~3）
+  每題 Accordion 展開後，內文下方有「查看完整資訊」連結 → /faq#q[N]
+  目的：不打斷首頁 conversion flow（hero－理念－特色－FAQ摘要－地理位置－CTA），
+       讓使用者在首頁初步解惑，有需要再點進完整頁
+```
+
+**內容（6 題）**
+
+Q1　蒙氏教育的孩子銜接小學會適應困難嗎？為什麼？
+A：
+1. 在「心性上」——蒙氏教育著重培養孩子內在核心實力，如獨立自主、負責尊重、紀律自律、問題解決、秩序感，孩子已奠定良好品德基礎。進入小學後心性能很快融入新環境的人文規則，因為已內化學齡前具備的尊重、自律、獨立自主，這些都是小學生非常重要的核心軟實力。
+2. 在「學習模式與環境上」——蒙氏孩子的學習模式通常是自發性的，如自己選擇教具、依自己節奏、長時間專注等自主管理；傳統小學則以「大家一起」的團體學習為主，這些模式上的差距需要藉銜接活動來熱身及心理準備。
+3. 我們會在畢業前一年陸續安排「幼小銜接」，活動大綱如下：
+   a. 自主→團體規範活動
+   b. 自主→接受共同指令活動
+   c. 尊重不同制度與調整
+   d. 尊重團體學習規則與態度
+   e. 校園安全、危機意識
+   以上是我們兩校三十年來的經驗，孩子們進入小學的適應及學習受到小學教師們的肯定且讚譽有加（校友們的真實回饋）。
+
+Q2　孩子能自由選擇工作，會不會只選自己喜歡的造成學習上的失衡？老師如何引導？
+A：
+1. 受過完整訓練的蒙特梭利老師最大本領在於「觀察孩子」，並藉由學習紀錄發現孩子學習是否有偏好，或不常接觸哪些工作。
+2. 老師必先了解孩子只做某些工作的原因（沒興趣？不會使用？挫折？沒自信？），再依原因給予引導，如再次示範、陪伴完成、更變操作等。
+3. 針對不足的部分，班導師亦會安排時間進行個別補強。
+
+Q3　擔心蒙氏教育活動量不足？
+A：
+1. 蒙氏教育的核心是「透過動作感官來學習」，常見活動如日常生活教育中的搬運教具/物品、整理花草、刷洗桌椅，這些都運用大量的身體動作、手眼協調、平衡、空間覺察，是有目的的動態操作，而非長時間坐在桌前的靜態學習，因此蒙氏學習被喻為有意義之運動。
+2. 蒙氏教室是開放式空間，孩子整天都可以自由自在地移動選教具、如廁、飲水、同儕交流。
+3. 兩校庭院皆有半戶外空間之設計，即便小雨亦可進行每日至少 30 分鐘的戶外大肌肉運動。若天氣好，每週會安排到公園進行 1–2 次大肢體活動。
+
+Q4　學校戶外教學頻率？家長可以隨行嗎？交通工具？去哪裡？
+A：
+1. 每個月都有安排戶外教學，家長不隨行（僅親子旅遊才隨行）。
+2. 學校與符合政府安全規定之合格遊覽車公司長期合作，活動前皆會檢查車況及安全性。
+3. 戶外教學活動的設計會結合季節、節慶、時事等進行安排，地點大多選在台北市，並善用社會公共資源（如博物館、教育/展覽館區、動/植物園、市立公園等）。
+
+Q5　老師會協助戒尿布嗎？
+A：
+1. 老師會階段性協助孩子戒尿布，但需要等待孩子適應環境後為宜。
+2. 開始訓練時會告知家長，並請家長配合相關預備與練習，家園同心能大幅提升成功率。
+
+Q6　若孩子挑食，老師如何處理？
+A：
+1. 孩子在 2–4 歲階段正逢感官發展高峰期，已能敏銳覺察氣味、味道、口感，容易對新奇食物產生防衛性的焦慮反應，過了此階段（中大班之後）通常會較為改善。
+2. 身體在愉快氛圍下進食所吸收的營養量，遠遠大於被迫吃下所吸收的量。
+3. 老師通常以溫和引導、由少量漸增的方式鼓勵，同時運用繪本故事、團體討論引導。
 
 ---
 
@@ -913,9 +973,9 @@ dialog {
 
 ### Google Sheet 規格
 ```
-欄位：時間戳記、孩子姓名、生日、性別、校區、家長姓名、電話、Email、備註
+欄位順序見下方「Google Sheet 欄位順序」（A–L）
 時間戳記格式：YYYY/MM/DD HH:MM:SS
-所有報名資料集中同一張 Sheet，不分中英文版本
+咪咪／家田各自獨立一組 GAS 部署 + Google Sheet（SHEET_ID 不同，見下方）
 ```
 
 ---
@@ -1002,7 +1062,9 @@ IntersectionObserver，threshold: 0.1
 - 圖片全部在 assets/images/，使用本地路徑，不使用 Figma MCP URL
 - Google Maps 左側目前為示意圖，上線前替換為真實 Embed URL
 - color/bg/overlay 為 #29292980，工程師使用 rgba(41,41,41,0.5)
-- 語言版本共用同一份 CSS 和 JS，只有文字內容和字體不同
-- 兩個校區共用同一個網站，不分開部署
+- 已確認僅中文版，不需要英文版；`/en/` 不存在，`/zh/` 僅保留 4 個轉址 stub
+- 全站網址 extensionless（/about、/philosophy、/campus、/faq），canonical 與 sitemap 皆用無副檔名網址
+- 兩個校區共用同一個網站，不分開部署，但各自獨立一組 GAS + Google Sheet
 - 家田幼兒園服務時間待業主確認
-- 業主通知信箱待確認
+- favicon.ico / favicon.svg / og-image.jpg / robots.txt 尚未建立，上線前待補
+- GA4 Measurement ID：G-77L0DV3L8Y（已安裝於所有頁面 `<head>`）
