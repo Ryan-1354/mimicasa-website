@@ -2984,3 +2984,180 @@ body.page--inner { padding-top: 88px; }
   gap: var(--sp-stack-3xl);
 }
 .notfound__text { color: var(--color-text-secondary); }
+
+/* ══════════════════════════════════════════════
+   BLOG — 老師部落格（/blog/ 列表＝blog/index.html、/blog/<slug> 文章；class 沿用 journal-*）
+   目前未放進導覽列，僅能透過網址進入
+══════════════════════════════════════════════ */
+.journal { padding-top: 0; }
+
+/* 日期・校區・作者 */
+.journal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-inset-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-accent);
+}
+.journal-meta__sep {
+  width: 1px;
+  height: 12px;
+  background: var(--color-border-default);
+}
+
+/* ── 列表：單欄由上至下 ── */
+.journal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-stack-2xl);
+  max-width: 960px;
+}
+.journal-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-default);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.journal-card:active { transform: scale(0.98); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .journal-card:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+.journal-card__media {
+  aspect-ratio: 3 / 2;
+  background: var(--color-bg-section);
+  overflow: hidden;
+}
+.journal-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.journal-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-stack-md);
+  padding: var(--sp-inset-xl);
+}
+.journal-card__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+.journal-card__excerpt {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.journal-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-inset-xs);
+  margin-top: var(--sp-stack-xs);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  color: var(--color-text-brand);
+}
+.journal-card__more svg { transition: transform 0.2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .journal-card:hover .journal-card__more svg { transform: translateX(4px); }
+}
+
+/* 平板以上：卡片改左圖右文，內文縮為兩行 */
+@media (min-width: 768px) {
+  .journal-card { flex-direction: row; }
+  .journal-card__media { flex: 0 0 38%; aspect-ratio: 4 / 3; }
+  .journal-card__body { flex: 1; justify-content: center; padding: var(--sp-layout-sm) var(--sp-layout-md) var(--sp-layout-sm) var(--sp-layout-sm); }
+  .journal-card__excerpt { -webkit-line-clamp: 2; line-clamp: 2; }
+}
+@media (min-width: 1280px) {
+  .journal-card__excerpt { -webkit-line-clamp: 3; line-clamp: 3; }
+}
+
+/* ── 文章頁 ── */
+.journal-article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-stack-3xl);
+}
+.journal-article > * {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.journal-article__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-stack-lg);
+}
+.journal-article__title { color: var(--color-text-primary); }
+.journal-article__cover {
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--color-bg-section);
+}
+.journal-article__cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.journal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-inset-sm);
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  color: var(--color-action-link-dark-default);
+  transition: color 0.2s ease;
+}
+.journal-back:hover { color: var(--color-action-link-dark-hover); }
+
+/* 內文排版 */
+.journal-prose {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+}
+.journal-prose > * + * { margin-top: var(--sp-stack-lg); }
+.journal-prose h2 {
+  margin-top: var(--sp-stack-3xl);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+.journal-prose h2 + * { margin-top: var(--sp-stack-md); }
+.journal-prose ul,
+.journal-prose ol {
+  padding-left: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-stack-sm);
+}
+.journal-prose img { width: 100%; height: auto; border-radius: var(--r-xs); }
+
+.journal-article__footer {
+  padding-top: var(--sp-stack-2xl);
+  border-top: 1px solid var(--color-border-default);
+}
