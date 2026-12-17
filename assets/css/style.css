@@ -2986,7 +2986,7 @@ body.page--inner { padding-top: 88px; }
 .notfound__text { color: var(--color-text-secondary); }
 
 /* ══════════════════════════════════════════════
-   BLOG — 老師部落格（/blog/ 列表＝blog/index.html、/blog/<slug> 文章；class 沿用 journal-*）
+   BLOG — 校園專欄（/blog/ 列表＝blog/index.html、/blog/<slug> 文章；class 沿用 journal-*）
    目前未放進導覽列，僅能透過網址進入
 ══════════════════════════════════════════════ */
 .journal { padding-top: 0; }
@@ -3110,7 +3110,7 @@ body.page--inner { padding-top: 88px; }
 }
 .journal-article__title { color: var(--color-text-primary); }
 .journal-article__cover {
-  max-width: 960px;
+  max-width: 1200px;
   margin: 0 auto;
   border-radius: var(--r-xs);
   overflow: hidden;
@@ -3160,4 +3160,60 @@ body.page--inner { padding-top: 88px; }
 .journal-article__footer {
   padding-top: var(--sp-stack-2xl);
   border-top: 1px solid var(--color-border-default);
+}
+
+/* 文章內照片：1 張滿版、2 張並排（手機也並排）；照片未到前以 .journal-photo 佔位 */
+.journal-prose .journal-figure {
+  display: grid;
+  gap: var(--sp-inset-sm);
+  margin: var(--sp-stack-2xl) 0;
+}
+.journal-figure--2 { grid-template-columns: 1fr 1fr; }
+.journal-figure img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--r-xs);
+}
+.journal-figure--2 img { aspect-ratio: 4 / 5; }
+.journal-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-xs);
+  background: #f3ede4;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  letter-spacing: 0.08em;
+  color: #a8998a;
+}
+.journal-figure--2 .journal-photo { aspect-ratio: 4 / 5; }
+
+/* 引文 */
+.journal-prose blockquote {
+  margin: var(--sp-stack-2xl) 0;
+  padding: var(--sp-inset-xs) 0 var(--sp-inset-xs) var(--sp-inset-xl);
+  border-left: 2px solid var(--color-border-brand);
+  font-family: var(--font-serif);
+  font-size: var(--fs-body);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+}
+
+/* 圖說：每張照片各自一個 <figure>，外層 .journal-figure 負責排列 */
+.journal-figure { align-items: start; }
+.journal-figure > figure { margin: 0; }
+.journal-figure figcaption {
+  margin-top: var(--sp-stack-sm);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-tertiary);
+}
+
+/* 文章封面：桌機放寬到 1200px 當 hero，改 16:9 避免過高；標題與內文維持 720px */
+@media (min-width: 1280px) {
+  .journal-article__cover { aspect-ratio: 16 / 9; }
 }
