@@ -3217,3 +3217,10 @@ body.page--inner { padding-top: 88px; }
 @media (min-width: 1280px) {
   .journal-article__cover { aspect-ratio: 16 / 9; }
 }
+
+/* 文章內頁備註（照片來源等），樣式同圖說 */
+.journal-prose .journal-note {
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: var(--color-text-tertiary);
+}
