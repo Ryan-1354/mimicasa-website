@@ -2986,7 +2986,7 @@ body.page--inner { padding-top: 88px; }
 .notfound__text { color: var(--color-text-secondary); }
 
 /* ══════════════════════════════════════════════
-   BLOG — 校園專欄（/blog/ 列表＝blog/index.html、/blog/<slug> 文章；class 沿用 journal-*）
+   BLOG — 拾光印記（/blog/ 列表＝blog/index.html、/blog/<slug> 文章；class 沿用 journal-*）
    目前未放進導覽列，僅能透過網址進入
 ══════════════════════════════════════════════ */
 .journal { padding-top: 0; }
